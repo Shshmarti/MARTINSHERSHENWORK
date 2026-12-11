@@ -1,33 +1,80 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>People — Martsin Shershan</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <title>Works</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      background: #d30000;
+      font-family: Helvetica, Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* кнопка назад */
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: black;
+      font-size: 14px;
+    }
+
+    /* видео */
+    .video {
+      margin-bottom: 40px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 200px;
+      border: none;
+    }
+
+    /* фото */
+    img {
+      width: 100%;
+      margin-bottom: 40px;
+      display: block;
+    }
+  </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="site-name" href="index.html">MARTSIN SHERSHAN</a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="index.html#america">America</a><a aria-current="page" href="works.html">People</a><a href="video.html">Video</a><a href="house.html">House</a><a href="shop.html">Shop</a><a href="mailto:thebiggestnobody777@gmail.com">Contact</a>
-    </nav>
-  </header>
-  <main class="page">
-    <div class="page-head"><h1 class="page-title">People</h1></div>
-    <div class="gallery" data-gallery>
-      <img src="images/img1.jpg" alt="Portrait 1">
-      <img src="images/img2.jpg" alt="Portrait 2">
-      <img src="images/img3.jpg" alt="Portrait 3">
-      <img src="images/img4.jpg" alt="Portrait 4">
-      <img src="images/img5.jpg" alt="Portrait 5">
-      <img src="images/img6.jpg" alt="Portrait 6">
-      <img src="images/img7.jpg" alt="Portrait 7">
-      <img src="images/img8.jpg" alt="Portrait 8">
-      <img src="images/img9.jpg" alt="Portrait 9">
+
+  <div class="container">
+
+    <a href="/index.html" class="back">← Back</a>
+
+    <h1>WORKS</h1>
+
+    <!-- 🎥 видео -->
+    <div class="video">
+      <iframe 
+        src="https://www.youtube.com/embed/22bKzNIpnkE" 
+        allowfullscreen>
+      </iframe>
     </div>
-  </main>
-  <footer class="footer"><span>© MARTSIN SHERSHAN</span><a href="index.html">Home</a></footer>
-  <script src="gallery.js"></script>
+
+    <!-- 📸 фото -->
+    <img src="images/pic1.jpg">
+    <img src="images/pic2.jpg">
+    <img src="images/pic3.jpg">
+    
+
+  </div>
+
 </body>
 </html>
