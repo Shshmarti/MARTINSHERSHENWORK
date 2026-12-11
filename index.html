@@ -1,41 +1,173 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Martsin Shershan</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <title>MS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      background: #d30000;
+      font-family: Helvetica, Arial, sans-serif;
+    }
+
+    h1 {
+      font-size: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 5px 20px;
+    }
+
+    img {
+      width: 100%;
+      margin-bottom: 40px;
+      display: block;
+    }
+
+    /* 🔥 кнопка справа */
+    .menu-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 30px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: transparent;
+      border: none;
+      z-index: 9999;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 100%;
+      background: black;
+      transition: 0.3s;
+    }
+
+    .menu-toggle.active span {
+    opacity: 0;
+    }
+
+    /* 📱 меню */
+    .side-menu {
+  position: fixed;
+  top: 20px;
+  right: -100%;
+  width: 220px;
+  background: white;
+  transition: 0.3s;
+  z-index: 9998;
+  padding: 60px 20px 20px 20px;
+  border-radius: 10px;
+}
+
+    body.menu-open .side-menu {
+      right: 0;
+    }
+
+    .side-menu a {
+      display: block;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: black;
+      font-size: 18px;
+    }
+
+    /* ❌ крестик */
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+    .close-btn span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 25px;
+      height: 2px;
+      background: black;
+      transform-origin: center;
+    }
+
+    .close-btn span:first-child {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .close-btn span:last-child {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+    /* только мобилки */
+    @media (min-width: 768px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="site-name" href="index.html">MARTSIN SHERSHAN</a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#america">America</a>
-      <a href="works.html">People</a>
-      <a href="video.html">Video</a>
-      <a href="house.html">House</a>
-      <a href="shop.html">Shop</a>
-      <a href="mailto:thebiggestnobody777@gmail.com">Contact</a>
-    </nav>
-  </header>
-  <main class="page home-page" id="america">
-    <h1 class="visually-hidden">America</h1>
-    <div class="gallery home-gallery" data-gallery>
-      <img src="images/boyzgirlz.jpg" alt="America, photograph 1">
-      <img src="images/2.jpg" alt="America, photograph 2">
-      <img src="images/3.jpg" alt="America, photograph 3">
-      <img src="images/4.jpg" alt="America, photograph 4">
-      <img src="images/IMG_1360.jpg" alt="America, photograph 5">
-      <img src="images/IMG_1435.jpg" alt="America, photograph 6">
-      <img src="images/IMG_1548.jpg" alt="America, photograph 7">
-      <img src="images/IMG_1874.jpg" alt="America, photograph 8">
-      <img src="images/IMG_1875.jpg" alt="America, photograph 9">
-      <img src="images/IMG_4383.jpg" alt="America, photograph 10">
-      <img src="images/security.jpg" alt="America, photograph 11">
-      <img src="images/women.jpg" alt="America, photograph 12">
+
+  <!-- кнопка -->
+  <button class="menu-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- меню -->
+  <div class="side-menu">
+    
+    <div class="close-btn">
+      <span></span>
+      <span></span>
     </div>
-  </main>
-  <footer class="footer"><span>© MARTSIN SHERSHAN</span><span>2026</span></footer>
-  <script src="gallery.js"></script>
+
+   <a href="/works.html">Works</a>
+    <a href="mailto:shshmarti@yahoo.com">Contact</a>
+
+  </div>
+
+  <div class="container">
+    <h1>MARTSIN SHERSHAN</h1>
+
+    <img src="images/photo1.jpg">
+    <img src="images/photo2.jpg">
+    <img src="images/photo3.jpg">
+    <img src="images/photo4.jpg">
+    <img src="images/photo5.jpg">
+    <img src="images/photo6.jpg">
+    <img src="images/photo7.jpg">
+    <img src="images/photo8.jpg">
+    <img src="images/photo9.jpg">
+
+  </div>
+
+  <script>
+    const btn = document.querySelector('.menu-toggle');
+    const closeBtn = document.querySelector('.close-btn');
+
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('active');
+      document.body.classList.toggle('menu-open');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      document.body.classList.remove('menu-open');
+      btn.classList.remove('active');
+    });
+  </script>
+
 </body>
 </html>
